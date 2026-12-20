@@ -20,10 +20,10 @@ jobs:
     steps:
       - name: Check synchronization credential
         env:
-          COM_SYNC_TOKEN: ${{ secrets.COM_SYNC_TOKEN }}
+          COM_SYNC_DEPLOY_KEY: ${{ secrets.COM_SYNC_DEPLOY_KEY }}
         run: |
-          if [ -z "$COM_SYNC_TOKEN" ]; then
-            echo "::error::Add the COM_SYNC_TOKEN repository secret before running this workflow."
+          if [ -z "$COM_SYNC_DEPLOY_KEY" ]; then
+            echo "::error::Add the COM_SYNC_DEPLOY_KEY repository secret before running this workflow."
             exit 1
           fi
 
@@ -40,7 +40,8 @@ jobs:
           repository: wangpump/thaichinesejournal-com
           ref: main
           path: target
-          token: ${{ secrets.COM_SYNC_TOKEN }}
+          ssh-key: ${{ secrets.COM_SYNC_DEPLOY_KEY }}
+          ssh-strict: true
 
       - name: Synchronize website files
         shell: bash
@@ -77,3 +78,4 @@ jobs:
           fi
           git -C target commit -m "Sync website from ${source_commit}"
           git -C target push origin HEAD:main
+          test "$(git -C target rev-parse HEAD)" = "$(git -C target ls-remote origin refs/heads/main | cut -f1)"
