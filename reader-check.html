@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>核对读者登记 · 泰中学刊</title>
+<style>body{margin:15vh 1rem;text-align:center;background:#fbf7ef;color:#86291d;font:17px/2 serif}</style>
+</head>
+<body>
+<p>正在核对读者登记，请稍候……</p>
+<a href="index.html">返回首页</a>
+<script>
+(() => {
+  const request = /^#(reprints|translations):([a-f0-9]{32})$/.exec(location.hash);
+  const peer = {
+    'https://thaichinesejournal.org': 'https://thaichinesejournal.com',
+    'https://thaichinesejournal.com': 'https://thaichinesejournal.org'
+  }[location.origin];
+  if (!request || !peer || window.top !== window.self) return;
+  let registered = false;
+  try { registered = localStorage.getItem('tcj.reader.v1') === 'yes'; } catch {}
+  location.replace(peer + '/' + request[1] + '.html#tcj:' + request[2] + ':' + (registered ? '1' : '0'));
+})();
+</script>
+</body>
+</html>
