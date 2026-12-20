@@ -807,6 +807,8 @@
     </style>
 
 <script defer src="site-update.js?v=2"></script>
+<link rel="stylesheet" href="reader.css?v=1">
+<script defer src="reader.js?v=1"></script>
 </head>
 
 
@@ -886,7 +888,19 @@
 </nav>
 
 
-<main>
+<form id="reader-form" hidden method="post">
+    <h1>泰中学会 · 读者注册</h1>
+    <p>欢迎访问“经典重刊”。免费登记一次，即可在本站阅读“经典重刊”和“泰学译丛”已发布的内容。</p>
+    <label>姓名<input name="reader" autocomplete="name" required maxlength="80"></label>
+    <label>电子邮箱<input type="email" name="email" autocomplete="email" required maxlength="254" pattern=".+@.+[.].+"></label>
+    <label>国家或地区<input name="country" autocomplete="country-name" required maxlength="80"></label>
+    <label>工作单位或学校（选填）<input name="unit" autocomplete="organization" maxlength="160"></label>
+    <small>提交后，泰中学会将把以上信息、登记时间和来源网站保存在学刊的非公开 Google 表格中，仅用于读者登记。本浏览器只记住本站的登记状态。切换网站或设备后，请用同一邮箱重新登记，名单不会重复记录。</small>
+    <button type="submit">免费注册，立即阅读</button>
+    <p role="status"></p>
+</form>
+<noscript>请启用浏览器的 JavaScript 功能后登记阅读。</noscript>
+<main hidden>
 
 
 <!-- 标题 -->
