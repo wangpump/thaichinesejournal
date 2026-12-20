@@ -1,0 +1,187 @@
+:root {
+    --paper: #F5EFE3;
+    --paper-light: #FBF7EF;
+    --red: #7A1F1F;
+    --red-light: #8B2E2E;
+    --deep-red: #4E1717;
+    --gold: #A67C32;
+    --bronze: #8C6A2F;
+    --text: #3A2E28;
+    --muted: #75675C;
+    --border: #D8C6A4;
+    --white: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--paper);
+    color: var(--text);
+    font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    line-height: 1.85;
+}
+
+.journal-header {
+    background: var(--paper-light);
+    text-align: center;
+    padding: 28px 20px 20px;
+}
+
+.journal-logo {
+    width: 520px;
+    max-width: 92%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.main-nav {
+    background: var(--red);
+    border-top: 3px solid var(--gold);
+    border-bottom: 3px solid var(--gold);
+}
+
+.main-nav ul {
+    max-width: 1250px;
+    margin: 0 auto;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.main-nav li {
+    flex: 1;
+    text-align: center;
+}
+
+.main-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 72px;
+    padding: 10px 5px;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.main-nav a:hover {
+    background: var(--red-light);
+}
+
+.main-nav .en {
+    display: block;
+    margin-top: 2px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 9px;
+    opacity: 0.82;
+}
+
+.hero {
+    background: var(--paper-light);
+    padding: 65px 30px 52px;
+}
+
+.hero-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.section-kicker {
+    color: var(--bronze);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    letter-spacing: 1.8px;
+    margin-bottom: 6px;
+}
+
+.hero h1 {
+    color: var(--red);
+    font-size: 36px;
+    margin-bottom: 4px;
+}
+
+.hero-en {
+    color: var(--bronze);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    margin-bottom: 26px;
+}
+
+.gold-divider {
+    width: 70px;
+    height: 3px;
+    background: var(--gold);
+    margin-bottom: 27px;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 2;
+    text-align: justify;
+    text-indent: 2em;
+}
+
+footer {
+    background: var(--deep-red);
+    color: #D9C59A;
+    text-align: center;
+    padding: 24px 15px;
+    border-top: 3px solid var(--gold);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12px;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.notice {
+    margin: 48px auto 64px;
+    width: calc(100% - 60px);
+    max-width: 1000px;
+    padding: 36px 20px;
+    text-align: center;
+    background: var(--paper-light);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--red);
+}
+
+.notice h2 {
+    color: var(--red);
+    font-size: 26px;
+    letter-spacing: .18em;
+    padding-left: .18em;
+}
+
+.notice p {
+    color: var(--bronze);
+    font: 16px/1.8 Georgia, "Times New Roman", serif;
+}
+
+@media (max-width: 900px) {
+    .main-nav ul { flex-wrap: wrap; }
+    .main-nav li { flex: 0 0 25%; }
+}
+
+@media (max-width: 650px) {
+    .journal-logo { width: 95%; }
+    .main-nav li { flex: 0 0 50%; }
+    .hero { padding: 32px 22px; }
+    .hero h1 { font-size: 30px; }
+    .hero-en { font-size: 18px; margin-bottom: 16px; }
+    .gold-divider { margin-bottom: 18px; }
+    .notice { margin: 28px auto; width: calc(100% - 44px); padding: 24px 12px; }
+}
