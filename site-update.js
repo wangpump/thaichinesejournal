@@ -2,7 +2,12 @@
     if (!/^https?:$/.test(location.protocol)) return;
 
     // GitHub Pages sets Last-Modified to the publication time for each site.
-    const loaded = Date.parse(document.lastModified);
+    // Parse the browser's local MM/DD/YYYY HH:mm:ss without relying on
+    // engine-specific support for non-ISO dates.
+    const parts = document.lastModified.match(/^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2}):(\d{2})$/);
+    const loaded = parts
+        ? new Date(+parts[3], parts[1] - 1, +parts[2], +parts[4], +parts[5], +parts[6]).getTime()
+        : Date.parse(document.lastModified);
     if (!Number.isFinite(loaded)) return;
 
     const url = new URL(location.href);
@@ -33,11 +38,16 @@
         el[prop] = link.href;
     }
 
-    let checking = false;
+    let pending;
+    function suspend() {
+        pending?.abort();
+        pending = undefined;
+    }
+
     async function check() {
-        if (checking || document.hidden || !navigator.onLine) return;
-        checking = true;
+        if (pending || document.hidden || navigator.onLine === false) return;
         const controller = new AbortController();
+        pending = controller;
         const timeout = setTimeout(() => controller.abort(), 10000);
         try {
             const probe = new URL(location.pathname, location.origin);
@@ -45,7 +55,7 @@
             const response = await fetch(probe, {
                 method: 'HEAD', cache: 'no-store', redirect: 'error', signal: controller.signal
             });
-            if (!response.ok || document.hidden) return;
+            if (!response.ok || controller.signal.aborted || document.hidden) return;
             const version = Date.parse(response.headers.get('Last-Modified'));
             if (!(version > loaded) || version === requested) return;
             const next = new URL(location.href);
@@ -61,11 +71,14 @@
         } catch { /* Keep the readable page and retry on the next check. */ }
         finally {
             clearTimeout(timeout);
-            checking = false;
+            if (pending === controller) pending = undefined;
         }
     }
 
-    document.addEventListener('visibilitychange', check);
+    document.addEventListener('visibilitychange', () => document.hidden ? suspend() : check());
+    window.addEventListener('pagehide', suspend);
+    window.addEventListener('offline', suspend);
+    window.addEventListener('focus', check);
     window.addEventListener('pageshow', event => { if (event.persisted) check(); });
     window.addEventListener('online', check);
     setInterval(check, 60000);
